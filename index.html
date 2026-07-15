@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceEquation | Engineering Tomorrow's Missions</title>
+  <meta name="description" content="Founder-led mission-critical electronic systems engineering for aerospace electronics, FPGA, embedded software, verification, integration, qualification, and certification support.">
+  <style>
+    :root {
+      --bg: #06111e;
+      --panel: rgba(255, 255, 255, 0.065);
+      --ink: #f7fbff;
+      --muted: #aab7c7;
+      --accent: #5bb7ff;
+      --line: rgba(173, 195, 220, 0.2);
+      --navy: #081522;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 78% 8%, rgba(91, 183, 255, 0.14), transparent 28rem),
+        linear-gradient(180deg, #06111e 0%, #081522 44%, #050b13 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+    .shell { width: min(100% - 32px, var(--max)); margin: 0 auto; }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(173, 195, 220, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 195, 220, 0.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    header {
+      position: fixed;
+      z-index: 50;
+      inset: 0 0 auto;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      background: rgba(6, 17, 30, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    .links { display: flex; align-items: center; gap: 24px; color: rgba(255,255,255,0.72); font-size: 14px; }
+    .links a:hover { color: var(--accent); }
+
+    .cta {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      border: 1px solid rgba(91, 183, 255, 0.72);
+      padding: 0 18px;
+      color: white;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      transition: 180ms ease;
+      white-space: nowrap;
+    }
+
+    .cta:hover { transform: translateY(-1px); background: rgba(91,183,255,0.13); }
+    .cta.secondary { border-color: rgba(255,255,255,0.28); color: #dce8f7; }
+
+    section { position: relative; padding: 112px 0; overflow: hidden; }
+    .hero { min-height: 100vh; display: grid; align-items: center; padding-top: 120px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 54px; align-items: center; }
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 28px;
+      font-size: clamp(56px, 9vw, 132px);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin-bottom: 28px;
+      font-size: clamp(38px, 5vw, 76px);
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+    h3 { font-size: 21px; line-height: 1.2; text-transform: uppercase; }
+    .lead { max-width: 760px; color: var(--muted); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.75; }
+    .muted { color: var(--muted); }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.075), rgba(255,255,255,0.025));
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset;
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      box-shadow: 0 34px 120px rgba(0,0,0,0.36);
+    }
+    .hero-image img, .wide-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6,17,30,0.42), transparent 55%);
+    }
+
+    .diagram { position: relative; padding: 28px; }
+    .node-grid { position: relative; display: grid; gap: 14px; grid-template-columns: repeat(7, 1fr); }
+    .node { min-height: 112px; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; background: rgba(6,17,30,0.64); padding: 16px; }
+    .node span, .num { color: var(--accent); font-size: 12px; font-weight: 800; }
+    .node p { margin: 28px 0 0; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .card-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+    .pillar-grid { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
+    .two-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+    .card { min-height: 250px; padding: 24px; }
+    .card p { color: var(--muted); }
+
+    .founder { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 52px; align-items: start; }
+    .portrait {
+      position: sticky;
+      top: 104px;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 5;
+      border: 1px dashed rgba(255,255,255,0.28);
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(91,183,255,0.08));
+      padding: 32px;
+      text-align: center;
+    }
+    .story p { color: var(--muted); font-size: 16px; line-height: 1.85; }
+
+    .timeline { display: flex; min-width: 980px; align-items: stretch; }
+    .timeline-wrap { overflow-x: auto; padding-bottom: 8px; }
+    .step { flex: 1; min-height: 112px; padding: 16px; }
+    .connector { width: 28px; height: 1px; align-self: center; background: rgba(91,183,255,0.5); }
+
+    .vision {
+      min-height: 860px;
+      display: grid;
+      align-items: center;
+    }
+    .vision::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(91,183,255,0.22), transparent 22rem),
+        linear-gradient(90deg,#06111e 0%,rgba(6,17,30,0.88) 42%,rgba(6,17,30,0.55) 100%),
+        url("public/assets/aeroplane-avionics-bench.png") center/cover;
+      opacity: 1;
+    }
+    .vision .shell { position: relative; }
+
+    footer { position: relative; padding: 48px 0; border-top: 1px solid rgba(255,255,255,0.1); }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: flex-end; color: rgba(255,255,255,0.68); font-size: 14px; }
+
+    .reveal { opacity: 0; transform: translateY(26px); animation: reveal 760ms ease forwards; }
+    @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 980px) {
+      .links a { display: none; }
+      .hero-grid, .split, .founder, .footer-grid { grid-template-columns: 1fr; }
+      .node-grid, .card-grid, .pillar-grid, .two-grid { grid-template-columns: 1fr 1fr; }
+      .hero-image { min-height: 390px; }
+      .portrait { position: relative; top: auto; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 82px 0; }
+      nav { min-height: 68px; }
+      .links { display: none; }
+      .node-grid, .card-grid, .pillar-grid, .two-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 54px; }
+      .footer-links { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell" aria-label="Primary navigation">
+      <a class="brand" href="#top"><span class="mark">SE</span><span>SpaceEquation</span></a>
+      <div class="links">
+        <a href="#expertise">Expertise</a>
+        <a href="#approach">Approach</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#vision">Vision</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="mailto:hello@spaceequation.com?subject=Talk%20to%20an%20engineer">Talk to an Engineer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero grid-bg">
+      <div class="shell hero-grid">
+        <div class="reveal">
+          <p class="kicker">Every mission has an equation</p>
+          <h1>Engineering Tomorrow's Missions</h1>
+          <p class="lead">SpaceEquation provides founder-led systems engineering, hardware, FPGA, embedded software, verification, and integration expertise for organizations developing mission-critical electronic systems.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:34px">
+            <a class="cta" href="mailto:hello@spaceequation.com?subject=Talk%20to%20an%20engineer">Talk to an Engineer</a>
+            <a class="cta secondary" href="#approach">Explore Our Approach</a>
+          </div>
+          <p class="muted" style="margin-top:36px;font-size:14px">Every mission begins with understanding the system.</p>
+        </div>
+        <div class="panel hero-image reveal">
+          <img src="public/assets/aeroplane-avionics-hero.png" alt="Aeroplane avionics bay and mission-critical electronics in a bright aircraft hangar">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <p class="kicker">The central idea</p>
+        <h2>Complex Systems Begin With the Right Questions</h2>
+        <p class="lead">Mission-critical engineering is rarely about one component in isolation. Every requirement affects architecture. Every design decision influences performance, reliability, verification, and mission success.</p>
+        <p style="font-size:22px;font-weight:700;margin-top:26px">Every decision changes the equation.</p>
+        <div class="panel diagram" style="margin-top:44px">
+          <div class="node-grid">
+            <div class="node"><span>01</span><p>Requirements</p></div>
+            <div class="node"><span>02</span><p>Architecture</p></div>
+            <div class="node"><span>03</span><p>Hardware</p></div>
+            <div class="node"><span>04</span><p>Firmware</p></div>
+            <div class="node"><span>05</span><p>Verification</p></div>
+            <div class="node"><span>06</span><p>Integration</p></div>
+            <div class="node"><span>07</span><p>Mission</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-bg" style="border-block:1px solid rgba(255,255,255,0.1)">
+      <div class="shell split">
+        <div>
+          <p class="kicker">From component to mission</p>
+          <h2>We Engineer Systems, Not Isolated Components</h2>
+          <p class="lead">SpaceEquation brings together architecture, hardware, FPGA, embedded software, verification, qualification, and system integration under direct senior technical leadership.</p>
+          <p class="muted">This systems-level perspective allows technical risks to be identified earlier, interfaces to be understood more clearly, and designs to be developed with the complete mission in mind.</p>
+        </div>
+        <div class="panel wide-image" style="overflow:hidden;min-height:420px">
+          <img src="public/assets/avionics-pcb.png" alt="Macro view of avionics electronics and circuit hardware">
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="shell">
+        <p class="kicker">Expertise</p>
+        <h2>One Engineering Partner. Multiple Critical Disciplines.</h2>
+        <div class="card-grid">
+          <article class="panel card"><span class="num">01</span><h3>System Architecture</h3><p>Define requirements, select technologies, clarify interfaces, and establish a dependable technical foundation before implementation begins.</p></article>
+          <article class="panel card"><span class="num">02</span><h3>FPGA and RTL Development</h3><p>Develop structured, verifiable FPGA solutions for aerospace and mission-critical applications using disciplined hardware-development practices.</p></article>
+          <article class="panel card"><span class="num">03</span><h3>Embedded Software</h3><p>Design embedded software that works reliably within constrained hardware, real-time, and safety-critical environments.</p></article>
+          <article class="panel card"><span class="num">04</span><h3>Hardware and Circuit Design</h3><p>Develop complex electronic hardware with attention to interfaces, signal integrity, reliability, qualification, and lifecycle requirements.</p></article>
+          <article class="panel card"><span class="num">05</span><h3>Verification and Validation</h3><p>Build requirement-based verification strategies that reduce uncertainty and support evidence-driven technical assurance.</p></article>
+          <article class="panel card"><span class="num">06</span><h3>System Integration and Qualification</h3><p>Bring hardware, firmware, software, and test environments together and support integration, environmental qualification, and certification activities.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="grid-bg" style="border-block:1px solid rgba(255,255,255,0.1)">
+      <div class="shell split">
+        <div>
+          <p class="kicker">Engineering philosophy</p>
+          <h2>Engineering Clarity Into Complexity</h2>
+          <p class="lead">Engineering is not about adding complexity. It is about removing uncertainty.</p>
+        </div>
+        <div class="panel card">
+          <p>Every trade-off shapes the system.</p>
+          <p>Every interface affects reliability.</p>
+          <p>Every requirement influences the mission.</p>
+          <p>Great engineering begins before the first schematic or line of code.</p>
+          <p style="font-size:22px;font-weight:800;color:white">Understand the system. Then solve the equation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <p class="kicker">Why SpaceEquation</p>
+        <h2>Senior Technical Leadership. Directly Involved.</h2>
+        <div class="pillar-grid">
+          <article class="panel card"><span class="num">01</span><h3>Founder-Led Delivery</h3><p>Every major engagement receives direct oversight from SpaceEquation's founder and principal technical leader.</p></article>
+          <article class="panel card"><span class="num">02</span><h3>Systems-Level Thinking</h3><p>We look beyond individual disciplines to understand how architecture, hardware, firmware, verification, and integration affect one another.</p></article>
+          <article class="panel card"><span class="num">03</span><h3>A Lean, Specialist Model</h3><p>A focused core team is supported by trusted specialists selected according to the technical demands of each project.</p></article>
+          <article class="panel card"><span class="num">04</span><h3>Accountability Without Bureaucracy</h3><p>Clients communicate directly with the people responsible for technical decisions and delivery.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" style="border-block:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.025)">
+      <div class="shell founder">
+        <div class="panel" style="padding:20px">
+          <div class="portrait">
+            <div>
+              <p class="kicker">Portrait placeholder</p>
+              <h3 style="font-size:34px">Vikram P. Reddy</h3>
+              <p class="muted">Professional portrait to be added before publication.</p>
+            </div>
+          </div>
+        </div>
+        <div class="story">
+          <p class="kicker">Founder story</p>
+          <h2>The Engineer Behind the Mission</h2>
+          <p style="font-size:20px;font-weight:800;color:white">Vikram P. Reddy</p>
+          <p>Founder, Principal Systems Architect and Director of Mission-Critical Systems</p>
+          <p>Vikram P. Reddy's career has been shaped by a curiosity for how complex machines and electronic systems work, and how thoughtful design can turn difficult technical constraints into practical solutions.</p>
+          <p>After studying Electronics and Communications Engineering at Anna University, he built experience across embedded software, FPGA and RTL development, complex circuit design, automated test systems, system integration, environmental qualification, verification, hardware lifecycle activities, and aerospace certification support.</p>
+          <p>His prior career work has involved programs connected with recognized aerospace organizations and platforms, including activities associated with Crane Aerospace & Electronics, AMETEK, Safran, Bell, Bombardier, COMAC, Honeywell, and Firan Technology Group.</p>
+          <p>SpaceEquation was created to make that level of technical ownership directly available to clients. For approximately five years, Vikram has led the company through client delivery, business operations, technical direction, team coordination, and long-term capability development.</p>
+          <div class="panel card"><p class="kicker">Founder quote placeholder</p><p style="color:white">Founder perspective to be added following approval.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <p class="kicker">Experience breadth</p>
+        <h2>Experience Across the Complete Engineering Lifecycle</h2>
+        <p class="lead">SpaceEquation's leadership experience extends across disciplines and lifecycle stages that are often divided among separate specialist teams. That breadth creates a stronger understanding of dependencies, trade-offs, and downstream risk.</p>
+        <div class="timeline-wrap">
+          <div class="timeline">
+            <div class="panel step"><span class="num">01</span><p>Concept</p></div><div class="connector"></div>
+            <div class="panel step"><span class="num">02</span><p>Requirements</p></div><div class="connector"></div>
+            <div class="panel step"><span class="num">03</span><p>Technology Selection</p></div><div class="connector"></div>
+            <div class="panel step"><span class="num">04</span><p>Architecture</p></div><div class="connector"></div>
+            <div class="panel step"><span class="num">05</span><p>Design</p></div><div class="connector"></div>
+            <div class="panel step"><span class="num">06</span><p>Verification</p></div><div class="connector"></div>
+            <div class="panel step"><span class="num">07</span><p>Deployment</p></div>
+          </div>
+        </div>
+        <p class="panel card muted">Leadership experience includes work involving DO-254 development and verification, DO-160 environmental qualification, SOI audit support, aerospace test systems, airborne electronic hardware, and complex FPGA-based systems. This refers to prior leadership experience and does not imply that every named organization was a direct SpaceEquation client.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell">
+        <p class="kicker">Selected engineering challenges</p>
+        <h2>Built for the Work That Doesn't Have an Obvious Answer</h2>
+        <div class="two-grid">
+          <div class="panel card">Complex FPGA architecture and RTL development</div>
+          <div class="panel card">Requirement-based FPGA verification</div>
+          <div class="panel card">Hardware and firmware integration</div>
+          <div class="panel card">Aerospace test-system development</div>
+          <div class="panel card">Signal acquisition and processing</div>
+          <div class="panel card">Hardware redesign and obsolescence response</div>
+          <div class="panel card">Environmental qualification preparation</div>
+          <div class="panel card">Verification strategy and lifecycle evidence</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-block:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.025)">
+      <div class="shell">
+        <p class="kicker">Case studies</p>
+        <h2>Engineering Outcomes, Not Just Deliverables</h2>
+        <div class="card-grid">
+          <article class="panel card"><p class="kicker">Case study content pending client approval</p><h3>FPGA and airborne hardware</h3><p>Challenge, approach, and outcome details to be added after approval.</p></article>
+          <article class="panel card"><p class="kicker">Case study content pending client approval</p><h3>Automated aerospace test systems</h3><p>Challenge, approach, and outcome details to be added after approval.</p></article>
+          <article class="panel card"><p class="kicker">Case study content pending client approval</p><h3>Verification and qualification support</h3><p>Challenge, approach, and outcome details to be added after approval.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision" class="vision">
+      <div class="shell">
+        <p class="kicker">Vision</p>
+        <h2>Engineering Tomorrow's Missions</h2>
+        <p class="lead">The most important engineering challenges have never been solved by bigger teams alone. They have been solved by people willing to understand complex systems, challenge assumptions, and design with purpose.</p>
+        <p class="lead">At SpaceEquation, we are building the expertise, partnerships, and engineering discipline to contribute to the next generation of mission-critical technologies, from advanced avionics and intelligent systems to the engineering challenges that will shape the future of aerospace and space exploration.</p>
+        <p style="font-size:26px;font-weight:800">Not because the challenges are easy. Because they are worth solving.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="border-block:1px solid rgba(255,255,255,0.1)">
+      <div class="shell split">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>The Next Mission Starts With a Conversation</h2>
+          <p class="lead">Bring us the problem, the constraint, or the system that needs a clearer path forward.</p>
+          <p class="muted">Direct technical conversations. No sales layers.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="cta" href="mailto:hello@spaceequation.com?subject=Talk%20to%20an%20engineer">Talk to an Engineer</a>
+          <a class="cta secondary" href="mailto:hello@spaceequation.com?subject=Share%20your%20project">Share Your Project</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="grid-bg">
+    <div class="shell footer-grid">
+      <div>
+        <p style="font-size:26px;font-weight:900;margin-bottom:6px">SpaceEquation</p>
+        <p class="kicker">Engineering Tomorrow's Missions</p>
+        <p class="muted">Concord, Ontario, Canada</p>
+        <p class="muted">Copyright © 2026 SpaceEquation. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#expertise">Expertise</a><a href="#approach">Approach</a><a href="#leadership">Leadership</a><a href="#vision">Vision</a><a href="#contact">Contact</a><a href="#">LinkedIn</a><a href="#">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
